@@ -1,0 +1,13 @@
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Dataset and models (optional)
+*.csv
+*.pkl
+
+# Results
+results/
