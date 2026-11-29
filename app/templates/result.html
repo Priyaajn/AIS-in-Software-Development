@@ -1,18 +1,86 @@
-<!doctype html>
-<html>
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Result - AIS Malware Detection</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result | AIS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="container">
-    <h1>Prediction Result</h1>
-    <div class="result">
-      <p><strong>Label:</strong> {{ label }}</p>
-      <p><strong>Input:</strong> {{ raw }}</p>
-    </div>
-    <a href="{{ url_for('index') }}" class="button">Back</a>
-  </div>
+
+<div class="app-shell">
+
+    <header class="navbar">
+        <a href="{{ url_for('index') }}" class="brand">
+            <div class="brand-icon">✦</div>
+            <div>
+                <strong>AIS<span>.</span></strong>
+                <small>IMMUNE SECURITY SYSTEM</small>
+            </div>
+        </a>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            Detection Engine
+            <span class="online-label">ONLINE</span>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <section class="hero">
+            <div class="eyebrow">✧ ANALYSIS COMPLETED</div>
+            <h1>Detection <span>Report</span></h1>
+            <p class="hero-description">
+                Your input has been processed by the Artificial Immune System.
+                Review the classification result below.
+            </p>
+        </section>
+
+        <section class="result-panel">
+
+            {% if label == 'Malware' %}
+                <div class="result-icon danger">⚠</div>
+                <div class="eyebrow">SECURITY ALERT</div>
+                <h2 class="result-label" style="color:#ff7187;">
+                    Malware Detected
+                </h2>
+                <p class="result-description">
+                    The AIS classification model identified this input
+                    as belonging to the malware class.
+                </p>
+            {% else %}
+                <div class="result-icon">✓</div>
+                <div class="eyebrow">ANALYSIS RESULT</div>
+                <h2 class="result-label" style="color:#43dda3;">
+                    Benign / Safe
+                </h2>
+                <p class="result-description">
+                    The AIS classification model identified this input
+                    as belonging to the benign class.
+                </p>
+            {% endif %}
+
+            <div class="result-data">
+                <strong>Submitted Feature Values</strong>
+                <p>{{ raw }}</p>
+            </div>
+
+            <a href="{{ url_for('index') }}" class="back-button">
+                ← Back to Detection Dashboard
+            </a>
+
+        </section>
+
+        <footer>
+            <span>© 2026 AIS Malware Detection System</span>
+            <span>Artificial Immune System Technology</span>
+        </footer>
+
+    </main>
+</div>
+
 </body>
 </html>
