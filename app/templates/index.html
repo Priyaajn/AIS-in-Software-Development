@@ -1,49 +1,177 @@
-<!doctype html>
-<html>
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>AIS Malware Detection</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIS | Intelligent Malware Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="container">
-    <h1> AIS Malware Detection</h1>
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% if messages %}
-        <ul class="flashes">
-          {% for category, msg in messages %}
-            <li class="{{ category }}">{{ msg }}</li>
-          {% endfor %}
-        </ul>
-      {% endif %}
-    {% endwith %}
 
-    <section class="box">
-      <h3>Upload CSV (first row used)</h3>
-      <form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
-        <input type="file" name="file" accept=".csv">
-        <br><br>
-        <button type="submit">Predict</button>
-      </form>
-    </section>
+<div class="app-shell">
 
-    <section class="box">
-      <h3>OR Enter features manually</h3>
-      <form action="{{ url_for('predict') }}" method="post">
-        <!-- Adjust number of fields based on your dataset features -->
-        <input type="text" name="f0" placeholder="Feature 0">
-        <input type="text" name="f1" placeholder="Feature 1">
-        <input type="text" name="f2" placeholder="Feature 2">
-        <input type="text" name="f3" placeholder="Feature 3">
-        <input type="text" name="f4" placeholder="Feature 4">
-        <br><br>
-        <button type="submit">Predict</button>
-      </form>
-    </section>
+    <header class="navbar">
+        <a href="{{ url_for('index') }}" class="brand">
+            <div class="brand-icon">✦</div>
+            <div>
+                <strong>AIS<span>.</span></strong>
+                <small>IMMUNE SECURITY SYSTEM</small>
+            </div>
+        </a>
 
-    <footer>
-      <p>Make sure model is trained (run <code>python src/train_model.py</code>)</p>
-    </footer>
-  </div>
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            Detection Engine
+            <span class="online-label">ONLINE</span>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <section class="hero">
+            <div class="eyebrow">
+                <span>✧</span> ARTIFICIAL IMMUNE SYSTEM
+            </div>
+
+            <h1>Intelligent Malware<br><span>Detection System</span></h1>
+
+            <p class="hero-description">
+                Detect suspicious behavior using an Artificial Immune System
+                powered by cloning, mutation and affinity-based classification.
+            </p>
+
+            <div class="hero-tags">
+                <span>◈ AIS Algorithm</span>
+                <span>◈ Machine Learning</span>
+                <span>◈ Real-time Prediction</span>
+            </div>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, msg in messages %}
+                        <div class="flash-message {{ category }}">{{ msg }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="detection-grid">
+
+            <div class="panel upload-panel">
+                <div class="panel-heading">
+                    <div class="heading-icon">⇧</div>
+                    <div>
+                        <h2>Upload Dataset</h2>
+                        <p>Analyze a CSV file for suspicious activity</p>
+                    </div>
+                </div>
+
+                <form action="{{ url_for('predict') }}" method="POST"
+                      enctype="multipart/form-data" id="uploadForm">
+
+                    <label class="upload-area" for="csvFile">
+                        <div class="upload-icon">↑</div>
+                        <strong>Drop your CSV file here</strong>
+                        <span>or click to browse your device</span>
+                        <small>CSV files only</small>
+                    </label>
+
+                    <input type="file" id="csvFile" name="file"
+                           accept=".csv,text/csv" required hidden>
+
+                    <p id="fileName" class="file-name">No file selected</p>
+
+                    <button type="submit" class="primary-button">
+                        Analyze Dataset <span>→</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="panel manual-panel">
+                <div class="panel-heading">
+                    <div class="heading-icon">⌘</div>
+                    <div>
+                        <h2>Manual Analysis</h2>
+                        <p>Enter five numerical feature values</p>
+                    </div>
+                </div>
+
+                <form action="{{ url_for('predict') }}" method="POST">
+                    <div class="feature-grid">
+                        {% for i in range(5) %}
+                        <div class="field-group">
+                            <label for="f{{ i }}">FEATURE {{ i + 1 }}</label>
+                            <input
+                                type="number"
+                                step="any"
+                                id="f{{ i }}"
+                                name="f{{ i }}"
+                                placeholder="Enter value"
+                                required
+                            >
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        Detect Threat <span>→</span>
+                    </button>
+                </form>
+            </div>
+
+        </section>
+
+        <section class="info-strip">
+            <div class="info-item">
+                <span class="info-icon">⬡</span>
+                <div>
+                    <strong>Immune-Based Learning</strong>
+                    <small>Artificial immune system approach</small>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span class="info-icon">⌁</span>
+                <div>
+                    <strong>Affinity Classification</strong>
+                    <small>Similarity-based detection</small>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span class="info-icon">◉</span>
+                <div>
+                    <strong>Automated Analysis</strong>
+                    <small>CSV and manual input support</small>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <span>© 2026 AIS Malware Detection System</span>
+            <span>Built with Artificial Immune System Technology</span>
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    const fileInput = document.getElementById("csvFile");
+    const fileName = document.getElementById("fileName");
+
+    fileInput.addEventListener("change", function () {
+        if (this.files.length > 0) {
+            fileName.textContent = "Selected: " + this.files[0].name;
+        } else {
+            fileName.textContent = "No file selected";
+        }
+    });
+</script>
+
 </body>
 </html>
